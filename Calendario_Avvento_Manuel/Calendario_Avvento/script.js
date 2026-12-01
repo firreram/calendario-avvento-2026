@@ -109,9 +109,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const heading = document.getElementById("door-title");
     const text = document.getElementById("door-message");
 
-    heading.textContent = message;
+    heading.textContent = `Casella ${day}`;
     text.textContent = `Casella ${day}`;
-    document.title = `${message} · Calendario dell'Avvento 2026`;
+    document.title = `Casella ${day} · Calendario dell'Avvento 2026`;
 
     const main = doorPage.querySelector("main");
     const backLink = main.querySelector(".back-link").parentElement;
@@ -154,6 +154,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function showMedia() {
       game.hidden = true;
+      heading.textContent = message;
+      document.title = `${message} · Calendario dell'Avvento 2026`;
       const notice = document.createElement("p");
       notice.className = "game-status";
       notice.textContent = "Bravissima! Hai sbloccato la sorpresa 🎉";

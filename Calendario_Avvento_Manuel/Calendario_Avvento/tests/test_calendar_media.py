@@ -39,6 +39,20 @@ class CalendarMediaTests(unittest.TestCase):
         index = (repository_root / "index.html").read_text(encoding="utf-8")
         self.assertIn("Calendario_Avvento_Manuel/Calendario_Avvento/", index)
 
+    def test_door_titles_are_hidden_until_the_game_is_won(self):
+        match = re.search(r"const messages = \[(.*?)\];", SCRIPT, re.DOTALL)
+        self.assertIsNotNone(match, "script.js must define the calendar titles")
+        messages = re.findall(r'^\s*"([^"]*)",?$', match.group(1), re.MULTILINE)
+
+        for day, title in enumerate(messages, start=1):
+            page = (APP / "doors" / f"{day}.html").read_text(encoding="utf-8")
+            with self.subTest(day=day):
+                self.assertIn(f"<title>Casella {day} · Calendario dell'Avvento 2026</title>", page)
+                self.assertIn(f'<h1 id="door-title">Casella {day}</h1>', page)
+                self.assertNotIn(title, page)
+
+        self.assertLess(SCRIPT.index("function showMedia()"), SCRIPT.index("heading.textContent = message;"))
+
     def test_game_test_mode_opens_days_without_skipping_games(self):
         self.assertIn('params.has("testGames")', SCRIPT)
         self.assertIn('"?testGames=1"', SCRIPT)
