@@ -34,6 +34,11 @@ class CalendarMediaTests(unittest.TestCase):
             with self.subTest(media_file=media_file):
                 self.assertLess(path.stat().st_size, 100_000_000)
 
+    def test_repository_root_links_to_the_published_calendar(self):
+        repository_root = APP.parents[1]
+        index = (repository_root / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Calendario_Avvento_Manuel/Calendario_Avvento/", index)
+
     def test_game_test_mode_opens_days_without_skipping_games(self):
         self.assertIn('params.has("testGames")', SCRIPT)
         self.assertIn('"?testGames=1"', SCRIPT)
