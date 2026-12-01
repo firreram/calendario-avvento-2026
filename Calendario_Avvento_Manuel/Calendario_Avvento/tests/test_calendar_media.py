@@ -24,6 +24,16 @@ class CalendarMediaTests(unittest.TestCase):
         self.assertIsNotNone(match, "script.js must define the calendar media list")
         self.assertNotIn("background.png", match.group(1))
 
+    def test_calendar_media_fit_github_pages_file_limit(self):
+        match = re.search(r"const mediaFiles = \[(.*?)\];", SCRIPT, re.DOTALL)
+        self.assertIsNotNone(match, "script.js must define the calendar media list")
+        media_files = re.findall(r'"([^"]+)"', match.group(1))
+
+        for media_file in media_files:
+            path = APP / "assets" / "images" / media_file
+            with self.subTest(media_file=media_file):
+                self.assertLess(path.stat().st_size, 100_000_000)
+
     def test_game_test_mode_opens_days_without_skipping_games(self):
         self.assertIn('params.has("testGames")', SCRIPT)
         self.assertIn('"?testGames=1"', SCRIPT)
