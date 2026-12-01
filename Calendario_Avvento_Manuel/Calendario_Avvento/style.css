@@ -1,0 +1,224 @@
+/* ================================
+   GLOBAL SETUP
+================================ */
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body.hauptseite {
+  font-family: "Comic Sans MS", "Trebuchet MS", cursive, sans-serif;
+  background: url("assets/images/background.png") center center no-repeat fixed;
+  background-size: cover;
+  color: #3e3158;
+  min-height: 100vh;
+}
+
+body.tuerchen {
+  font-family: "Comic Sans MS", "Trebuchet MS", cursive, sans-serif;
+  background: #e6d5ac;
+  color: #3e3158;
+  min-height: 100vh;
+  text-align: center;
+}
+h1 {
+  font-family: "Comic Sans MS", "Trebuchet MS", cursive, sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  text-align: center;
+  padding-top: 1.5rem;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+  color: #3e3158;
+  letter-spacing: -0.04em;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  text-align: center;
+  margin: 1rem auto;
+  max-width: 42rem;
+}
+
+.main-title {
+  text-shadow:
+    -3px -3px 0 #ffffff,
+     3px -3px 0 #ffffff,
+    -3px  3px 0 #ffffff,
+     3px  3px 0 #ffffff,
+     0 5px 0 rgba(62, 49, 88, 0.15);
+}
+
+.calendar-subtitle {
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  text-align: center;
+  color: #a53a55;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1rem;
+  background: none;
+}
+
+.door {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  min-height: 88px;
+  font-family: system-ui, sans-serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #3e3158;
+  border: 3px solid #3e3158;
+  border-radius: 16px 8px 16px 8px;
+  background: #fffdf7;
+  box-shadow: 5px 6px 0 #ef9aaa;
+  text-decoration: none;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.door:hover,
+.door:focus-visible {
+  background: #fff0a8;
+  transform: rotate(-2deg) translateY(-4px);
+  outline: 3px solid #6ea58c;
+  outline-offset: 3px;
+}
+
+.door.locked {
+  border-color: #9a9a90;
+  color: #77776f;
+  background: #ece8dc;
+  box-shadow: 3px 4px 0 #d2cfc2;
+  cursor: not-allowed;
+}
+
+.door.locked:hover {
+  transform: none;
+  background: #ece8dc;
+}
+
+.door-card {
+  width: min(42rem, calc(100% - 2rem));
+  margin: 2rem auto;
+  padding: 2rem;
+  border: 3px solid #3e3158;
+  border-radius: 24px 12px 24px 12px;
+  background: #fffdf7;
+  box-shadow: 10px 12px 0 #ef9aaa;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: #a53a55;
+  font-weight: 700;
+}
+
+.mini-game {
+  margin: 1.5rem auto;
+  padding: 1.25rem;
+  border: 2px dashed #ef9aaa;
+  border-radius: 16px;
+  background: #fff8e9;
+}
+
+.mini-game h2 {
+  margin-bottom: 0.5rem;
+  color: #a53a55;
+}
+
+.mini-game > p {
+  margin: 0.5rem 0;
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  width: min(100%, 20rem);
+  margin: 1rem auto;
+}
+
+.game-card {
+  min-width: 0;
+  min-height: 4rem;
+  border: 2px solid #3e3158;
+  border-radius: 12px;
+  background: #fffdf7;
+  box-shadow: 3px 4px 0 #ef9aaa;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.8rem;
+}
+
+.game-card:hover:not(:disabled),
+.game-card:focus-visible {
+  background: #fff0a8;
+  outline: 3px solid #6ea58c;
+  outline-offset: 2px;
+}
+
+.game-card:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.game-status {
+  min-height: 1.5em;
+  font-weight: 700;
+  color: #a53a55;
+}
+
+.media-reveal {
+  margin: 1rem auto;
+}
+
+.door-image,
+.door-video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 70vh;
+  margin: 1rem auto;
+  border-radius: 12px;
+  box-shadow: 6px 7px 0 #ef9aaa;
+}
+
+@media (max-width: 900px) {
+  .calendar {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .calendar {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .door {
+    font-size: 1.4rem;
+    min-height: 70px;
+  }
+
+  .door-card {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .calendar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1,0 +1,11 @@
+# Imported project archives and Windows metadata
+*.zip
+*:Zone.Identifier
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Local editor and OS metadata
+.DS_Store
+Thumbs.db
